@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#123b40">
+  <meta name="description" content="Rail Runner: corre entre trenes, recoge monedas y esquiva obstáculos en una ciudad mediterránea.">
+  <title>Rail Runner — Juego entre trenes</title>
+  <link rel="stylesheet" href="./assets/css/styles.css">
+  <script src="./assets/js/engine.js" defer></script>
+  <script src="./assets/js/game.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+
+<section id="rr-game" aria-label="Rail Runner, juego de correr entre trenes">
+  <header class="rr-top">
+    <div class="rr-brand" aria-label="Rail Runner">RAIL<span>RUNNER</span><small>EDICIÓN MEDITERRÁNEA</small></div>
+    <div class="rr-settings"><button type="button" id="rr-sound" class="cursor-interaction" aria-pressed="false">Sonido: no</button><button type="button" id="rr-pause" class="cursor-interaction" disabled>Pausa</button></div>
+  </header>
+  <div class="rr-stage">
+    <canvas id="rr-canvas" role="img" aria-label="Tres vías de tren en una ciudad al atardecer. Un corredor recoge monedas y esquiva obstáculos.">Juego de correr entre trenes. Usa las flechas o los botones inferiores.</canvas>
+    <div class="rr-hud" aria-hidden="true">
+      <div class="rr-score"><span>PUNTOS</span><b id="rr-score">0</b><small id="rr-distance">0 m</small></div>
+      <div class="rr-right"><div class="rr-coins"><span class="rr-coin-symbol">●</span><b id="rr-coins">0</b></div><div class="rr-best">RÉCORD <span id="rr-best">0</span></div></div>
+    </div>
+    <div id="rr-magnet" class="rr-magnet" hidden>IMÁN <b>9 s</b></div>
+    <div id="rr-toast" class="rr-toast" hidden></div>
+    <div class="rr-overlay" id="rr-overlay">
+      <div class="rr-panel">
+        <div class="rr-tag" id="rr-tag">TU PRÓXIMA CARRERA EMPIEZA AQUÍ</div>
+        <h2 id="rr-title">Corre. Esquiva.<br>Hazte de oro.</h2>
+        <p id="rr-description">Tres vías. Cero frenos.<br>Esquiva los trenes y recoge todas las monedas.</p>
+        <div id="rr-results" class="rr-results" hidden></div>
+        <button type="button" id="rr-play" class="rr-play cursor-interaction">Jugar</button>
+        <p class="rr-panel-hint" id="rr-hint">Flechas o WASD · Desliza en móvil</p>
+      </div>
+    </div>
+    <div class="rr-route" aria-hidden="true"><span>PUERTO CENTRAL</span><span id="rr-pace">CALENTANDO MOTORES</span></div>
+  </div>
+  <footer class="rr-footer">
+    <div class="rr-controls" role="group" aria-label="Controles del corredor">
+      <button type="button" data-action="left" class="cursor-interaction" aria-label="Cambiar a la vía izquierda"><kbd>A</kbd><span>Izq.</span></button>
+      <button type="button" data-action="jump" class="cursor-interaction" aria-label="Saltar"><kbd>W</kbd><span>Saltar</span></button>
+      <button type="button" data-action="duck" class="cursor-interaction" aria-label="Deslizarse bajo una barrera"><kbd>S</kbd><span>Deslizar</span></button>
+      <button type="button" data-action="right" class="cursor-interaction" aria-label="Cambiar a la vía derecha"><kbd>D</kbd><span>Der.</span></button>
+    </div>
+    <div class="rr-legend"><span>Salta las barreras · Desliza bajo los arcos</span><span>Los trenes se esquivan</span></div>
+  </footer>
+  <div id="rr-live" class="rr-sr" role="status" aria-live="polite"></div>
+</section>
+
+  </main>
+  <noscript>Activa JavaScript en tu navegador para jugar a Rail Runner.</noscript>
+</body>
+</html>
